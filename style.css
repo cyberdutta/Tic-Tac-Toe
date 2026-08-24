@@ -1,0 +1,83 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    
+    /* SVG Background Image */
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect fill="%23ff7700" width="1600" height="900"/><polygon fill="%23cc0000"  points="957 450 539 900 1396 900"/><polygon fill="%23aa0000"  points="957 450 872.9 900 1396 900"/><polygon fill="%23d6002b"  points="-60 900 398 662 816 900"/><polygon fill="%23b10022"  points="337 900 398 662 816 900"/><polygon fill="%23d9004b"  points="1203 546 1552 900 876 900"/><polygon fill="%23b2003d"  points="1203 546 1552 900 1162 900"/><polygon fill="%23d3006c"  points="641 695 886 900 367 900"/><polygon fill="%23ac0057"  points="587 900 641 695 886 900"/><polygon fill="%23c4008c"  points="1710 900 1401 632 1096 900"/><polygon fill="%239e0071"  points="1710 900 1401 632 1365 900"/><polygon fill="%23aa00aa"  points="1210 900 971 687 725 900"/><polygon fill="%23880088"  points="943 900 1210 900 971 687"/></svg>');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    /* Flexbox for centering */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    display: flex;
+flex-direction: column;        /* Stack items vertically */
+justify-content: flex-start;   /* Move to top */
+align-items: center;          /* Center horizontally */
+padding-top: 30px;            /* Space from top */
+}
+
+h1 {
+    color: white;
+    font-size: 38px;
+    margin: 0;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+.board{
+    display:grid;
+    grid-template-columns:repeat(3,80px);
+    grid-template-rows:repeat(3,80px);
+    gap:5px;
+
+    margin-top:20px;
+}
+
+.cell{
+    width:80px;
+    height:80px;
+
+    background:#e8e8e8;
+    border:2px solid #333;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:40px;
+
+    cursor:pointer;
+}
+
+#resetBtn{
+    margin-top:20px;
+
+    padding:10px 20px;
+
+    background:#4CAF50;
+    color:white;
+
+    border:none;
+    border-radius:5px;
+
+    cursor:pointer;
+    font-size:16px;
+}
+
+#resetBtn:hover{
+    opacity:0.9;
+}
+#winnerText{
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+.winner{
+    background:lightgreen;
+}

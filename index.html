@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe Game</title>
+
+   <!-- <link rel="stylesheet" href="style.css">-->
+    <style>
+
+           body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    
+    /* SVG Background Image */
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect fill="%23ff7700" width="1600" height="900"/><polygon fill="%23cc0000"  points="957 450 539 900 1396 900"/><polygon fill="%23aa0000"  points="957 450 872.9 900 1396 900"/><polygon fill="%23d6002b"  points="-60 900 398 662 816 900"/><polygon fill="%23b10022"  points="337 900 398 662 816 900"/><polygon fill="%23d9004b"  points="1203 546 1552 900 876 900"/><polygon fill="%23b2003d"  points="1203 546 1552 900 1162 900"/><polygon fill="%23d3006c"  points="641 695 886 900 367 900"/><polygon fill="%23ac0057"  points="587 900 641 695 886 900"/><polygon fill="%23c4008c"  points="1710 900 1401 632 1096 900"/><polygon fill="%239e0071"  points="1710 900 1401 632 1365 900"/><polygon fill="%23aa00aa"  points="1210 900 971 687 725 900"/><polygon fill="%23880088"  points="943 900 1210 900 971 687"/></svg>');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    display: flex;
+flex-direction: column;       
+justify-content: flex-start;   
+align-items: center;         
+padding-top: 30px;            
+}
+
+h1 {
+    color: white;
+    font-size: 38px;
+    margin: 0;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+.board{
+    display:grid;
+    grid-template-columns:repeat(3,80px);
+    grid-template-rows:repeat(3,80px);
+    gap:5px;
+
+    margin-top:20px;
+}
+
+.cell{
+    width:80px;
+    height:80px;
+
+    background:#e8e8e8;
+    border:2px solid #333;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:40px;
+
+    cursor:pointer;
+}
+
+#resetBtn{
+    margin-top:20px;
+
+    padding:10px 20px;
+
+    background:#4CAF50;
+    color:white;
+
+    border:none;
+    border-radius:5px;
+
+    cursor:pointer;
+    font-size:16px;
+}
+
+#resetBtn:hover{
+    opacity:0.9;
+}
+#winnerText{
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+.winner{
+    background:lightgreen;
+}
+
+    </style>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <h1>Tic-Tac-Toe</h1>
+
+    <div class="board">
+
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+
+    </div>
+
+    <p id="winnerText"></p>
+
+    <button id="resetBtn">Reset</button>
+
+   <!-- <script src="script.js"></script> -->
+    
+   
+      <script>
+
+       const cells = document.querySelectorAll(".cell");
+       const resetBtn = document.getElementById("resetBtn");
+       const winnerText = document.getElementById("winnerText");
+
+let clickCount = 0;
+let gameOver = false;
+
+let board = [
+    "", "", "",
+    "", "", "",
+    "", "", ""
+];
+
+const winningPatterns = [
+    [0,1,2],
+    [3,4,5],
+    [6,7,8],
+
+    [0,3,6],
+    [1,4,7],
+    [2,5,8],
+
+    [0,4,8],
+    [2,4,6]
+];
+
+function checkWinner(){
+
+    for(let pattern of winningPatterns){
+
+        const a = pattern[0];
+        const b = pattern[1];
+        const c = pattern[2];
+
+        if(
+            board[a] &&
+            board[a] === board[b] &&
+            board[b] === board[c]
+        ){
+            return pattern;
+        }
+    }
+
+    return null;
+}
+
+cells.forEach(cell => {
+
+    cell.addEventListener("click", () => {
+
+         if (gameOver) {
+    return;
+}
+
+        if(cell.innerHTML !== ""){
+            return;
+        }
+
+        clickCount++;
+
+        const index = cell.dataset.index;
+
+        if(clickCount % 2 !== 0){
+
+            cell.innerHTML =
+            '<i class="fa-solid fa-xmark"></i>';
+
+            board[index] = "X";
+
+        }else{
+
+            cell.innerHTML =
+            '<i class="fa-regular fa-circle"></i>';
+
+            board[index] = "O";
+        }
+
+        const winner = checkWinner();
+
+        if(winner){
+
+            gameOver = true;
+
+            winnerText.textContent =
+            board[winner[0]] + " wins!";
+
+            winner.forEach(index => {
+                cells[index].classList.add("winner");
+            });
+        }
+        if (!board.includes("")) {
+
+    gameOver = true;
+
+    winnerText.textContent = "game ties please play again!";
+}
+
+    });
+
+});
+
+resetBtn.addEventListener("click", () => {
+
+    cells.forEach(cell => {
+
+        cell.innerHTML = "";
+
+        cell.classList.remove("winner");
+
+    });
+
+    board = [
+        "", "", "",
+        "", "", "",
+        "", "", ""
+    ];
+
+    winnerText.textContent = "";
+
+    clickCount = 0;
+    gameOver = false;
+
+});
+
+      </script>
+
+</body>
+</html>
